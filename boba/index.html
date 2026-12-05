@@ -65,9 +65,13 @@ button.link{background:none;border:0;color:var(--tea);font:inherit;padding:0;tex
 .list-item:last-child{border-bottom:0}
 .rank{font-weight:800;color:var(--muted);width:24px;text-align:right;padding-top:8px}
 .verdict{border-radius:var(--r);overflow:hidden;margin:12px 0;border:1px solid var(--line);background:var(--card)}
-.verdict .vh{padding:14px 16px;color:#fff}
-.verdict .vh .big{font-size:24px;font-weight:800;letter-spacing:.3px}
-.verdict .vh.no{background:var(--no)} .verdict .vh.go{background:var(--go)} .verdict .vh.meh{background:var(--meh)} .verdict .vh.new{background:#6b6b6b}
+.verdict .vh{padding:12px 16px;border-left:5px solid transparent}
+.verdict .vh .big{font-size:19px;font-weight:700}
+.verdict .vh .small{color:var(--muted)}
+.verdict .vh.no{background:var(--no-bg);border-left-color:var(--no)} .verdict .vh.no .big{color:var(--no)}
+.verdict .vh.go{background:var(--go-bg);border-left-color:var(--go)} .verdict .vh.go .big{color:var(--go)}
+.verdict .vh.meh{background:var(--meh-bg);border-left-color:var(--meh)} .verdict .vh.meh .big{color:var(--meh)}
+.verdict .vh.new{background:#efefef;border-left-color:#888} .verdict .vh.new .big{color:#555}
 .verdict .vb{padding:4px 16px 14px}
 .why{background:var(--no-bg);border-left:3px solid var(--no);padding:8px 10px;border-radius:6px;margin-top:6px;font-size:14px}
 .why.good{background:var(--go-bg);border-left-color:var(--go)}
@@ -173,7 +177,7 @@ function shopStats(shop){
   if(!status){
     auto = true;
     if(!ds.length) status='new';
-    else if(ds.every(d=>d.reorder==='no')) status='avoid';
+    else if(ds.every(d=>d.reorder==='no')) status = ds.length>=2 ? 'avoid' : 'iffy';
     else if(ds.some(d=>d.reorder==='yes')) status='go';
     else status='meh';
   }
@@ -182,7 +186,8 @@ function shopStats(shop){
 const STATUS = {
   go:{label:'GO', cls:'b-go', v:'go'},
   meh:{label:'MEH', cls:'b-meh', v:'meh'},
-  avoid:{label:"DON'T GO", cls:'b-no', v:'no'},
+  iffy:{label:'1 MISS', cls:'b-meh', v:'meh'},
+  avoid:{label:'SKIP', cls:'b-no', v:'no'},
   new:{label:'NOT TRIED', cls:'b-new', v:'new'}
 };
 const badge = st => `<span class="badge ${STATUS[st].cls}">${STATUS[st].label}</span>`;
@@ -219,7 +224,8 @@ function verdictCard(shop, opts={}){
   const nos = st.ds.filter(d=>d.reorder==='no');
   const yes = st.ds.filter(d=>d.reorder==='yes').sort((a,b)=>(score(b)??0)-(score(a)??0));
   let headline, sub='';
-  if(st.status==='avoid'){ headline="🚫 DON'T GO"; sub = shop.statusReason ? esc(shop.statusReason) : (st.auto ? `You've tried ${st.ds.length} drink${st.ds.length>1?'s':''} here and wouldn't reorder any.` : ''); }
+  if(st.status==='avoid'){ headline='👎 Probably skip this one'; sub = shop.statusReason ? esc(shop.statusReason) : (st.auto ? `You've tried ${st.ds.length} drinks here and wouldn't reorder any.` : ''); }
+  else if(st.status==='iffy'){ headline='🤔 Didn’t love it last time'; sub = 'Only one drink tried — skip that one, maybe try something else.'; }
   else if(st.status==='go'){ headline='✅ GO'; sub = st.best ? `Order: <b>${esc(st.best.name)}</b>${sugarTxt(st.best)?' ('+esc(sugarTxt(st.best))+')':''}` : (shop.statusReason?esc(shop.statusReason):''); }
   else if(st.status==='meh'){ headline='😐 MEH'; sub = shop.statusReason ? esc(shop.statusReason) : 'Nothing here earned a reorder yet.'; }
   else { headline='🆕 NOT TRIED YET'; sub='Saved shop, no drinks logged.'; }
@@ -276,7 +282,7 @@ function renderCheck(){
     const recent = [...S.drinks].sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,5);
     if(!S.shops.length) results = `<div class="empty"><div class="e">🧋</div><p>No shops yet.<br>Log your first drink with the <b>＋</b> button.</p></div>`;
     else results = `
-      ${avoid.length?`<h2>🚫 Your don't-go list</h2><div class="card">${avoid.map(s=>{const st=shopStats(s); return `<div class="list-item" data-act="open-shop" data-id="${s.id}" style="cursor:pointer"><div class="grow"><b>${esc(s.name)}</b>${s.area?` <span class="muted small">${esc(s.area)}</span>`:''}<div class="small muted">${esc(s.statusReason || st.ds.filter(d=>d.reorder==='no').map(d=>d.name+(d.why?': '+d.why:'')).join(' · '))}</div></div>${badge('avoid')}</div>`}).join('')}</div>`:''}
+      ${avoid.length?`<h2>👎 Shops you'd skip</h2><div class="card">${avoid.map(s=>{const st=shopStats(s); return `<div class="list-item" data-act="open-shop" data-id="${s.id}" style="cursor:pointer"><div class="grow"><b>${esc(s.name)}</b>${s.area?` <span class="muted small">${esc(s.area)}</span>`:''}<div class="small muted">${esc(s.statusReason || st.ds.filter(d=>d.reorder==='no').map(d=>d.name+(d.why?': '+d.why:'')).join(' · '))}</div></div>${badge('avoid')}</div>`}).join('')}</div>`:''}
       ${recent.length?`<h2>Recently logged</h2><div class="card">${recent.map(d=>{const sh=shopById(d.shopId); return `<div class="list-item" data-act="edit-drink" data-id="${d.id}" style="cursor:pointer">${scoreHTML(score(d))}<div class="grow"><b>${esc(d.name)}</b> ${reorderBadge(d.reorder)}<div class="small muted">${esc(sh?sh.name:'?')} · ${esc(fmtDate(d.date))}</div></div></div>`}).join('')}</div>`:''}`;
   }
   return `
@@ -341,7 +347,7 @@ function renderRank(){
 /* ---------- SHOPS view ---------- */
 function renderShops(){
   const q=norm(ui.shopQ);
-  const order={avoid:0,go:1,meh:2,new:3};
+  const order={avoid:0,iffy:1,go:2,meh:3,new:4};
   const rows = S.shops.filter(s=>!q||norm(s.name+' '+(s.area||'')).includes(q)).map(s=>({s,st:shopStats(s)}))
     .sort((a,b)=>a.s.name.localeCompare(b.s.name));
   return `
@@ -507,7 +513,7 @@ function openDrinkForm(src){
       const names=[...new Set(S.drinks.filter(x=>!sid||sid==='__new'||x.shopId===sid).map(x=>x.name))];
       dl.innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
       const sh=shopById(sid), w=$('#shopWarn',root);
-      if(sh && !isEdit){ const st=shopStats(sh); w.innerHTML = st.status==='avoid' ? `<div class="why" style="margin-top:6px"><b>Heads up:</b> this shop is on your don't-go list. ${esc(sh.statusReason||'')}</div>` : ''; }
+      if(sh && !isEdit){ const st=shopStats(sh); w.innerHTML = st.status==='avoid' ? `<div class="why" style="margin-top:6px"><b>Heads up:</b> you marked this shop as one to skip. ${esc(sh.statusReason||'')}</div>` : ''; }
       else w.innerHTML='';
       checkRepeat();
     };
@@ -594,9 +600,9 @@ function openShopForm(src){
 
     <label class="f">Verdict</label>
     <div class="seg" data-seg="status">
-      ${[['auto','Auto'],['go','Go'],['meh','Meh'],['avoid',"Don't go"]].map(([v,l])=>`<button type="button" data-v="${v}" class="${s.status===v?'on':''}">${l}</button>`).join('')}
+      ${[['auto','Auto'],['go','Go'],['meh','Meh'],['avoid','Skip']].map(([v,l])=>`<button type="button" data-v="${v}" class="${s.status===v?'on':''}">${l}</button>`).join('')}
     </div>
-    <div class="small muted" style="margin-top:4px">Auto = Don't go if every drink is “never again”, Go if any is a reorder.</div>
+    <div class="small muted" style="margin-top:4px">Auto = Skip once 2+ drinks are all “never again” (one bad drink = “1 miss”), Go if any is a reorder.</div>
     <label class="f">Verdict reason</label>
     <textarea id="sReason" placeholder="e.g. Boba always hard in the middle; tea tastes like powder.">${esc(s.statusReason)}</textarea>
 
