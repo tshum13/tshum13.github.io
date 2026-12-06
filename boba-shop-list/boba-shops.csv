@@ -1,0 +1,99 @@
+Area (10-mi radius of),City/Neighborhood,Shop,Address,Address confidence,Notes
+Torrance,Torrance,It's Boba Time,"2370 Crenshaw Blvd Ste J, Torrance 90501",listed,
+Torrance,Torrance,It's Boba Time (Carson St),"3525 W Carson St Unit 76, Torrance 90503",check,second Torrance location per one directory
+Torrance,Torrance,La Cha x The Bowl,"1249 W Carson St, Torrance 90502",listed,
+Torrance,Torrance,Presotea,"21213 Hawthorne Blvd, Torrance 90503",listed,
+Torrance,Torrance,Boba Bunny,"1790 W Carson St Ste B, Torrance 90501",check,another listing says 22501 Crenshaw Blvd #200
+Torrance,Torrance,bobaHi,"24667 Crenshaw Blvd Ste B, Torrance 90505",listed,
+Torrance,Torrance,Boba Zone,"4612 Del Amo Blvd, Torrance 90503",listed,
+Torrance,Torrance,Tea Station,"4620 Del Amo Blvd, Torrance 90503",listed,
+Torrance,Torrance,Kokoroll Cafe,"22749 Hawthorne Blvd, Torrance 90505",check,boba + sushi rolls
+Torrance,Torrance,Sausalido Cafe,"3566 Redondo Beach Blvd, Torrance 90504",listed,
+Torrance,Torrance,Berry and Boba,"20140 Hawthorne Blvd Ste D, Torrance 90503",listed,
+Torrance,Torrance,Amai Tea & Cafe,"20210 Anza Ave, Torrance 90503",check,address from one directory only
+Torrance,Torrance,7 Leaves Cafe,"18547 S Western Ave, Torrance 90248",listed,
+Torrance,Torrance,Yi Fang Taiwan Fruit Tea,"2533 Pacific Coast Hwy Ste E, Torrance 90505",listed,
+Torrance,Torrance,Gong Cha,"1307 Sepulveda Blvd, Torrance 90501",check,single Yelp-page source; verify
+Torrance,Gardena,R&B Tea,"1847 W Redondo Beach Blvd, Gardena 90247",listed,
+Torrance,Gardena,Happy Lemon,"1630 W Redondo Beach Blvd, Gardena",listed,
+Torrance,Gardena,Gong Cha,"18203 S Western Ave Unit 103, Gardena 90248",listed,
+Torrance,Gardena,Boba Beast,"15204 S Western Ave, Gardena 90249",listed,
+Torrance,Gardena,It's Boba Time,"1605 W Redondo Beach Blvd, Gardena",check,another listing: 15482 S Western Ave
+Torrance,Gardena,Tea Station,"1425 Artesia Blvd Ste 19, Gardena 90248",listed,
+Torrance,Redondo Beach,Otto Tea Shoppe,"403 N Pacific Coast Hwy Ste 101, Redondo Beach",listed,
+Torrance,Redondo Beach,Mellow Tea Studio,"1808 S Pacific Coast Hwy, Redondo Beach",listed,
+Torrance,Redondo Beach,Ma-Fel Bubble Tea Cafe,"2617 Manhattan Beach Blvd, Redondo Beach",listed,
+Torrance,Lomita,KrakBoba,"2244 Pacific Coast Hwy Ste 100, Lomita",listed,
+Culver City,Culver City,Latea Bubble Tea,"3851 Main St, Culver City",listed,
+Culver City,Culver City,Boba Guys,"8820 Washington Blvd Ste 107, Culver City",listed,
+Culver City,Culver City,Jungle Boba,"6000 Sepulveda Blvd, Culver City",check,Chatime also listed at this address; verify which is open
+Culver City,Culver City,Blooming Boba Cafe,"5660 Selmaraine Dr Ste K9, Culver City",listed,
+Culver City,Culver City,Coco Bar,"5668 Selmaraine Dr, Culver City",listed,
+Culver City,Culver City,Cafe 70 Degrees,"3863 Overland Ave, Culver City",listed,
+Culver City,Palms,Ume Tea,"11138 Palms Blvd, Los Angeles 90034",listed,
+Culver City,Palms,Wonder Cha Tea Place,"10401 Venice Blvd Ste 102, Los Angeles 90034",check,per shop's own site
+Culver City,Sawtelle,Tea Mug Boba,"1642 Sawtelle Blvd, Los Angeles 90025",check,closed Mon–Tue per one listing
+Culver City,Sawtelle,Yi Fang Taiwan Fruit Tea,"2010 Sawtelle Blvd, Los Angeles 90025",check,7 Miles Tea Lab also listed at 2010 Sawtelle; verify
+Culver City,Sawtelle,7 Miles Tea Lab,"Sawtelle Blvd, Los Angeles 90025",none,address conflicts with Yi Fang
+Culver City,Sawtelle,Volcano Tea House,"2111 Sawtelle Blvd, Los Angeles 90025",listed,
+Culver City,Sawtelle,Teaspoon,"1947 Sawtelle Blvd Ste E, Los Angeles 90025",listed,
+Culver City,Sawtelle,Sunright Tea Studio,"2206 Sawtelle Blvd, Los Angeles 90064",listed,
+Culver City,Sawtelle,CHICHA San Chen,"Sawtelle, West LA",none,no address found
+Culver City,Sawtelle,Odd One Out,"Sawtelle, West LA",none,no address found
+Culver City,Westwood,Gong Cha,Westwood (near UCLA),none,no address found
+Culver City,Santa Monica,Boba Lab,"711 Pico Blvd, Santa Monica 90405",listed,
+Culver City,Santa Monica,Odd One Out,"3rd Street Promenade, Santa Monica",check,no street number found
+Culver City,Venice,It's Boba Time,Venice Beach,none,no address found
+Culver City,Venice,Dan Modern Tea,Venice area,none,no address found
+Culver City,Mid-City,Figure 8 Tea Project,"6333 W 3rd St, Los Angeles 90036",listed,
+Culver City,Koreatown,3CAT Handcrafted Beverage,Koreatown,none,no address found
+Culver City,Koreatown,CHICHA San Chen,Koreatown,none,no address found
+Culver City,Koreatown,Odd One Out,Koreatown,none,no address found
+Culver City,Koreatown,Cha Redefine,"Wilshire Center, Koreatown",none,no address found
+Culver City,Koreatown,Matsu Matcha,Koreatown,none,matcha-focused; no address found
+Culver City,Koreatown,Anko,Koreatown,none,no address found
+Culver City,Koreatown,I Love Boba,Koreatown,none,open to midnight; no address found
+Culver City,Koreatown,Boba Bear,Koreatown,none,no address found
+Culver City,Koreatown,Yi Fang Taiwan Fruit Tea,Koreatown,none,no address found
+Culver City,Koreatown,Sunright Tea Studio,Koreatown,none,no address found
+Culver City,Little Tokyo,Charlie's Tea,Little Tokyo,none,no address found
+Culver City,Little Tokyo,Sunright Tea Studio,Little Tokyo,none,no address found
+Irvine,Irvine,Class 302,"18090 Culver Dr, Irvine",check,from ~2015 list; verify still open
+Irvine,Irvine,Tea Station,"15333 Culver Dr #430, Irvine",check,from ~2015 list; verify
+Irvine,Irvine,It's Boba Time,"3905 Irvine Blvd, Irvine 92602",listed,
+Irvine,Irvine,Boba Square,"4790 Irvine Blvd, Irvine 92620",listed,
+Irvine,Irvine,T To Tea,"16277 Laguna Canyon Rd Ste D, Irvine",listed,
+Irvine,Irvine,7 Leaves Cafe,"2730 Alton Pkwy #101, Irvine",check,another listing: 14845 Jeffrey Rd
+Irvine,Irvine,Sunright Tea Studio (Diamond Jamboree),"Diamond Jamboree Center, Irvine",none,second location at Irvine Village Center / Oak Creek
+Irvine,Irvine,TeaByDo,Irvine,none,no address found
+Irvine,Irvine,Jam Jam Tea Lab,Irvine,none,no address found
+Irvine,Irvine,TP Tea,"Westpark, Irvine",none,no address found
+Irvine,Irvine,Heytea,"Jeffrey Rd, Irvine",none,no street number found
+Irvine,Irvine,Desouro,Irvine,none,no address found
+Irvine,Irvine,Auntea Jenny,Irvine,none,no address found
+Irvine,Irvine,Macu Tea,Irvine,none,no address found
+Irvine,Irvine,ALittle Tea,Irvine,none,no address found
+Irvine,Irvine,The Alley,Irvine,none,no address found
+Irvine,Irvine,Yifang Fruit Tea,Irvine,none,no address found
+Irvine,Irvine,SOMA Tea & Mocktail,Irvine,none,no address found
+Irvine,Irvine,Krak Boba,Irvine,none,no address found
+Irvine,Irvine,Boba Bee,Irvine,none,no address found
+Irvine,Tustin,HNTEA Organic Tea House,"14001 Newport Ave, Tustin 92780",listed,
+Irvine,Tustin,3CAT Handcrafted Beverage,"2481 Park Ave, Tustin 92782",listed,
+Irvine,Tustin,Ding Tea,"13820 Red Hill Ave, Tustin 92780",listed,
+Irvine,Tustin,Leaf N Cream,"14089 Newport Ave, Tustin 92780",listed,
+Irvine,Tustin,Sugar Drip,"17292 McFadden Ave Ste C, Tustin 92780",listed,
+Irvine,Tustin,Almond Haus,"13771 Newport Ave #12, Tustin",check,from older list; verify
+Irvine,Tustin,OMOMO Tea Shoppe,Tustin,none,no address found
+Irvine,Tustin,Wushiland Boba,Tustin,none,no address found
+Irvine,Costa Mesa,Boba Junkie,"2300 Harbor Blvd Ste N-6, Costa Mesa 92626",listed,
+Irvine,Costa Mesa,That Boba Place,"1534 Adams Ave, Costa Mesa",check,from ~2015 list; verify
+Irvine,Costa Mesa,Tastea,"1175 Baker St, Costa Mesa",check,from older list; verify
+Irvine,Costa Mesa,7 Leaves Cafe,"Bristol St, Costa Mesa",none,no street number found
+Irvine,Costa Mesa,Bobapop Tea Bar,Costa Mesa,none,no address found
+Irvine,Santa Ana,Boba Junkie,"1200 W Warner Ave Ste B, Santa Ana 92707",listed,
+Irvine,Santa Ana,Tastea,"710 S Harbor Blvd, Santa Ana 92704",check,per Tastea's site
+Irvine,Fountain Valley,Boba Junkie,"18279 Brookhurst St Ste 2, Fountain Valley 92708",listed,
+Irvine,Fountain Valley,Tastea,"17150 Brookhurst St Ste C, Fountain Valley 92708",listed,
+Irvine,Fountain Valley,ThirxTea,"9430 Warner Ave, Fountain Valley 92708",listed,
+Irvine,Fountain Valley,Craved Tea Lounge,"16501 Brookhurst St, Fountain Valley",check,from ~2015 list; verify
